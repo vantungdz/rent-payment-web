@@ -1,0 +1,16 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/bill-members/route": "/api/bill-members",
+  "/api/bills/[id]/route": "/api/bills/[id]",
+  "/api/bills/route": "/api/bills",
+  "/api/payments/confirm/route": "/api/payments/confirm",
+  "/api/users/[id]/route": "/api/users/[id]",
+  "/api/users/route": "/api/users",
+  "/bills/[id]/page": "/bills/[id]",
+  "/bills/create/page": "/bills/create",
+  "/bills/page": "/bills",
+  "/dashboard/page": "/dashboard",
+  "/page": "/",
+  "/users/page": "/users"
+}

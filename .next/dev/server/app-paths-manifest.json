@@ -1,0 +1,16 @@
+{
+  "/api/bills/[id]/route": "app/api/bills/[id]/route.js",
+  "/api/bills/create/route": "app/api/bills/create/route.js",
+  "/api/bills/route": "app/api/bills/route.js",
+  "/api/payments/confirm/route": "app/api/payments/confirm/route.js",
+  "/api/splits/[id]/route": "app/api/splits/[id]/route.js",
+  "/api/splits/route": "app/api/splits/route.js",
+  "/api/users/[id]/route": "app/api/users/[id]/route.js",
+  "/api/users/route": "app/api/users/route.js",
+  "/bills/[id]/page": "app/bills/[id]/page.js",
+  "/bills/create/page": "app/bills/create/page.js",
+  "/bills/page": "app/bills/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/page": "app/page.js",
+  "/users/page": "app/users/page.js"
+}
