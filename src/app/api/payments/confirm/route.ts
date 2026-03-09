@@ -17,7 +17,10 @@ export async function PATCH(request: Request) {
 
   const ok = await confirmPayment(billMemberId);
   if (!ok) {
-    return Response.json({ error: "Payment already confirmed or member not found" }, { status: 400 });
+    return Response.json(
+      { error: "Member not found or status is not waiting_confirmation" },
+      { status: 400 }
+    );
   }
 
   return Response.json({ success: true });

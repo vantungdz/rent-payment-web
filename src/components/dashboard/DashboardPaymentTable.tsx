@@ -1,10 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import type { BillSplit } from "@/types";
+import { motion } from "framer-motion";
+import type { BillSplit, BillMemberStatus } from "@/types";
 import { formatVND } from "@/utils/currency";
 import { Button } from "@/components/ui/Button";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { PayQRCode } from "@/components/bills/PayQRCode";
+import {
+  ModernTable,
+  ModernTableHeader,
+  ModernTableBody,
+  ModernTableRow,
+  ModernTableCell,
+} from "@/components/ui/ModernTable";
 
 type DashboardPaymentTableProps = {
   splits: BillSplit[];
@@ -15,61 +24,52 @@ export function DashboardPaymentTable({ splits }: DashboardPaymentTableProps) {
 
   return (
     <>
-      <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, delay: 0.1 }}
+      >
+        <ModernTable>
         <table className="w-full min-w-[400px] border-collapse">
-          <thead>
-            <tr className="border-b border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-800/50">
-              <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                User
-              </th>
-              <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Amount
-              </th>
-              <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Status
-              </th>
-              <th className="px-6 py-4 text-right text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+          <ModernTableHeader>
+            <tr>
+              <ModernTableCell header>User</ModernTableCell>
+              <ModernTableCell header>Amount</ModernTableCell>
+              <ModernTableCell header>Status</ModernTableCell>
+              <ModernTableCell header align="right">
                 Action
-              </th>
+              </ModernTableCell>
             </tr>
-          </thead>
-          <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
-            {splits.map((split) => {
-              const isPaid = split.status === "paid";
+          </ModernTableHeader>
+          <ModernTableBody>
+            {splits.map((split, index) => {
+              const status = (split.status ?? "pending") as BillMemberStatus;
+              const canPay = status === "pending";
               return (
-                <tr
-                  key={split.id}
-                  className="bg-white dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800/50"
-                >
-                  <td className="px-6 py-4 text-sm font-medium text-neutral-900 dark:text-neutral-100">
-                    {split.userName}
-                  </td>
-                  <td className="px-6 py-4 text-sm text-neutral-600 dark:text-neutral-300">
-                    {formatVND(split.amount)}
-                  </td>
-                  <td className="px-6 py-4">
-                    <span
-                      className={`
-                        inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium
-                        ${isPaid ? "bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400" : "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400"}
-                      `}
-                    >
-                      {isPaid ? "Paid" : "Pending"}
+                <ModernTableRow key={split.id} zebra index={index} animate>
+                  <ModernTableCell>
+                    <span className="font-medium text-slate-900 dark:text-slate-100">
+                      {split.userName}
                     </span>
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    {!isPaid && (
+                  </ModernTableCell>
+                  <ModernTableCell>{formatVND(split.amount)}</ModernTableCell>
+                  <ModernTableCell>
+                    <StatusBadge status={status} />
+                  </ModernTableCell>
+                  <ModernTableCell align="right">
+                    {canPay && (
                       <Button size="sm" onClick={() => setQrSplit(split)}>
                         Pay
                       </Button>
                     )}
-                  </td>
-                </tr>
+                  </ModernTableCell>
+                </ModernTableRow>
               );
             })}
-          </tbody>
+          </ModernTableBody>
         </table>
-      </div>
+      </ModernTable>
+      </motion.div>
 
       {qrSplit && (
         <PayQRCode

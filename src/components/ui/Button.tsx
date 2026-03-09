@@ -1,4 +1,7 @@
+"use client";
+
 import type { ButtonHTMLAttributes } from "react";
+import { motion } from "framer-motion";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 
@@ -10,19 +13,19 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-black text-white hover:bg-neutral-800 focus:ring-black/20 dark:bg-white dark:text-black dark:hover:bg-neutral-200",
+    "bg-slate-900 text-white hover:bg-slate-800 focus:ring-slate-500/20 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100",
   secondary:
-    "bg-neutral-100 text-neutral-900 hover:bg-neutral-200 focus:ring-neutral-300 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700",
+    "bg-slate-100 text-slate-700 hover:bg-slate-200 focus:ring-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700",
   ghost:
-    "bg-transparent text-neutral-700 hover:bg-neutral-100 focus:ring-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-800",
+    "bg-transparent text-slate-600 hover:bg-slate-100 focus:ring-slate-200 dark:text-slate-400 dark:hover:bg-slate-800",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500/30",
+    "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500/30 border border-transparent",
 };
 
 const sizeStyles = {
-  sm: "px-3 py-1.5 text-sm rounded-md",
-  md: "px-4 py-2 text-sm rounded-lg",
-  lg: "px-6 py-3 text-base rounded-lg",
+  sm: "px-3 py-1.5 text-xs font-medium rounded-lg",
+  md: "px-4 py-2 text-sm font-medium rounded-xl",
+  lg: "px-6 py-3 text-sm font-medium rounded-xl",
 };
 
 export function Button({
@@ -30,20 +33,24 @@ export function Button({
   size = "md",
   className = "",
   disabled,
+  type = "button",
   ...props
 }: ButtonProps) {
   return (
-    <button
-      type="button"
+    <motion.button
+      type={type}
       className={`
-        inline-flex items-center justify-center font-medium
-        transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2
+        inline-flex items-center justify-center gap-2
+        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-900
         disabled:opacity-50 disabled:pointer-events-none
         ${variantStyles[variant]}
         ${sizeStyles[size]}
         ${className}
       `}
       disabled={disabled}
+      whileHover={disabled ? undefined : { scale: 1.02 }}
+      whileTap={disabled ? undefined : { scale: 0.98 }}
+      transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
       {...props}
     />
   );

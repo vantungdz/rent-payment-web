@@ -58,14 +58,17 @@ export async function createBill(
   await ensureBillMembersIndex();
 
   await db.collection("bill_members").insertMany(
-    users.map((user: { _id: ObjectId; name?: string }) => ({
-      billId,
-      userId: user._id,
-      userName: (user.name as string) ?? "Unknown",
-      amount: amountPerUser,
-      status: "pending",
-      paidAt: null,
-    }))
+    users.map((user: { _id: ObjectId; name?: string }) => {
+      const isCreator = createdBy.equals(user._id);
+      return {
+        billId,
+        userId: user._id,
+        userName: (user.name as string) ?? "Unknown",
+        amount: amountPerUser,
+        status: isCreator ? "paid" : "pending",
+        paidAt: isCreator ? new Date() : null,
+      };
+    })
   );
 
   return billId.toString();

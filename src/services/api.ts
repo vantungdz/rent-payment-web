@@ -69,12 +69,14 @@ export async function fetchUsers(): Promise<User[]> {
 export type CreateUserPayload = {
   name: string;
   email?: string;
+  password: string;
   role?: "admin" | "member";
 };
 
 export type UpdateUserPayload = {
   name?: string;
   email?: string;
+  password?: string;
   role?: "admin" | "member";
 };
 
@@ -103,9 +105,27 @@ export async function fetchBillDetail(billId: string): Promise<BillDetailRespons
   return apiGet<BillDetailResponse>(`/api/bills/${billId}`);
 }
 
+export async function requestConfirmation(billMemberId: string): Promise<boolean> {
+  try {
+    await apiPatch<{ success: boolean }>("/api/payments/request-confirmation", { billMemberId });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function confirmPayment(billMemberId: string): Promise<boolean> {
   try {
     await apiPatch<{ success: boolean }>("/api/payments/confirm", { billMemberId });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function rejectPayment(billMemberId: string): Promise<boolean> {
+  try {
+    await apiPatch<{ success: boolean }>("/api/payments/reject", { billMemberId });
     return true;
   } catch {
     return false;

@@ -2,9 +2,10 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
-import { fetchBillDetail, confirmPayment } from "@/services/api";
+import { Banknote } from "lucide-react";
+import { fetchBillDetail, confirmPayment, rejectPayment } from "@/services/api";
 import { formatVND } from "@/utils/currency";
-import { Header } from "@/components/layout/Header";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { BillTable } from "@/components/bills/BillTable";
 import { Card, CardContent, CardHeader } from "@/components/ui/Card";
 import type { BillMember } from "@/types";
@@ -38,9 +39,17 @@ export default function BillDetailPage() {
     loadData();
   }, [loadData]);
 
-  const handleMarkPaid = useCallback(
+  const handleConfirm = useCallback(
     async (member: BillMember) => {
       await confirmPayment(member.id);
+      await loadData();
+    },
+    [loadData]
+  );
+
+  const handleReject = useCallback(
+    async (member: BillMember) => {
+      await rejectPayment(member.id);
       await loadData();
     },
     [loadData]
@@ -49,9 +58,9 @@ export default function BillDetailPage() {
   if (loading) {
     return (
       <>
-        <Header title="Bill" />
-        <div className="flex-1 p-8">
-          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+        <PageHeader title="Bill" />
+        <div className="flex-1 p-6">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Loading...
           </p>
         </div>
@@ -62,12 +71,12 @@ export default function BillDetailPage() {
   if (error || !bill) {
     return (
       <>
-        <Header title="Bill not found" />
-        <div className="flex-1 p-8">
+        <PageHeader title="Bill not found" />
+        <div className="flex-1 p-6">
           {error && (
             <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
           )}
-          <p className="text-neutral-500 dark:text-neutral-400">
+          <p className="text-slate-500 dark:text-slate-400">
             This bill does not exist or could not be loaded.
           </p>
         </div>
@@ -77,7 +86,7 @@ export default function BillDetailPage() {
 
   return (
     <>
-      <Header
+      <PageHeader
         title={bill.title}
         description={
           bill.createdAt
@@ -85,24 +94,32 @@ export default function BillDetailPage() {
             : undefined
         }
       />
-      <div className="flex-1 p-8 space-y-6">
-        <Card>
-          <CardHeader title="Total amount" />
-          <CardContent>
-            <p className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">
-              {formatVND(bill.totalAmount ?? 0)}
-            </p>
-          </CardContent>
-        </Card>
-        <div>
-          <h2 className="mb-4 text-lg font-medium text-neutral-900 dark:text-neutral-100">
-            Payment status
-          </h2>
-          <BillTable
-            splits={members}
-            onMarkPaid={handleMarkPaid}
-            isAdmin={true}
-          />
+      <div className="flex-1 p-6">
+        <div className="mx-auto max-w-7xl space-y-6">
+          <Card>
+            <CardHeader title="Total amount" />
+            <CardContent>
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800">
+                  <Banknote className="h-6 w-6 text-slate-600 dark:text-slate-400" />
+                </div>
+                <p className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+                  {formatVND(bill.totalAmount ?? 0)}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+          <div>
+            <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-slate-100">
+              Payment status
+            </h2>
+            <BillTable
+              splits={members}
+              onConfirm={handleConfirm}
+              onReject={handleReject}
+              isAdmin={true}
+            />
+          </div>
         </div>
       </div>
     </>

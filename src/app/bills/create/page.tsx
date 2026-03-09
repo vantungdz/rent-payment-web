@@ -5,10 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { fetchUsers, createBill } from "@/services/api";
 import { formatVND } from "@/utils/currency";
-import { Header } from "@/components/layout/Header";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardContent, CardHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { User } from "@/types";
+
+const inputClass =
+  "w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500";
 
 export default function CreateBillPage() {
   const router = useRouter();
@@ -94,120 +97,125 @@ export default function CreateBillPage() {
 
   return (
     <>
-      <Header
+      <PageHeader
         title="Create Bill"
         description="Add a new bill and split rent between selected users."
       />
-      <div className="flex-1 p-8">
-        <div className="max-w-xl">
-          <Card>
-            <form onSubmit={handleSubmit}>
-              <CardHeader title="Bill details" />
-              <CardContent className="space-y-4">
-                <div>
-                  <label
-                    htmlFor="title"
-                    className="mb-1 block text-sm font-medium text-neutral-700 dark:text-neutral-300"
-                  >
-                    Title
-                  </label>
-                  <input
-                    id="title"
-                    type="text"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g. Rent April 2026"
-                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900 placeholder-neutral-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder-neutral-500 dark:focus:border-white dark:focus:ring-white"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="totalAmount"
-                    className="mb-1 block text-sm font-medium text-neutral-700 dark:text-neutral-300"
-                  >
-                    Total Amount (VND)
-                  </label>
-                  <input
-                    id="totalAmount"
-                    type="number"
-                    min={1}
-                    value={totalAmount}
-                    onChange={(e) => setTotalAmount(e.target.value)}
-                    placeholder="e.g. 10000000"
-                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900 placeholder-neutral-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder-neutral-500 dark:focus:border-white dark:focus:ring-white"
-                  />
-                </div>
-              </CardContent>
-
-              <CardHeader title="Select users" description="Choose who will share this bill." />
-              <CardContent className="space-y-3">
-                {loading && (
-                  <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                    Loading users...
-                  </p>
-                )}
-                {!loading && users.length === 0 && (
-                  <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                    No users found. Add users first.
-                  </p>
-                )}
-                {!loading && users.length > 0 && (
-                  <>
-                    <label className="flex cursor-pointer items-center gap-3 rounded-lg py-2 hover:bg-neutral-50 dark:hover:bg-neutral-800">
-                      <input
-                        type="checkbox"
-                        checked={allSelected}
-                        onChange={toggleSelectAll}
-                        className="h-4 w-4 rounded border-neutral-300 text-black focus:ring-black dark:border-neutral-600 dark:bg-neutral-800 dark:focus:ring-white"
-                      />
-                      <span className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
-                        Select All
-                      </span>
+      <div className="flex-1 p-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-xl">
+            <Card>
+              <form onSubmit={handleSubmit}>
+                <CardHeader title="Bill details" />
+                <CardContent className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="title"
+                      className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    >
+                      Title
                     </label>
-                    <ul className="space-y-1 border-t border-neutral-200 pt-2 dark:border-neutral-700">
-                      {users.map((user) => (
-                        <li key={user.id}>
-                          <label className="flex cursor-pointer items-center gap-3 rounded-lg py-2 hover:bg-neutral-50 dark:hover:bg-neutral-800">
-                            <input
-                              type="checkbox"
-                              checked={selectedIds.has(user.id)}
-                              onChange={() => toggleUser(user.id)}
-                              className="h-4 w-4 rounded border-neutral-300 text-black focus:ring-black dark:border-neutral-600 dark:bg-neutral-800 dark:focus:ring-white"
-                            />
-                            <span className="text-sm text-neutral-900 dark:text-neutral-100">
-                              {user.name}
-                            </span>
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
+                    <input
+                      id="title"
+                      type="text"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      placeholder="e.g. Rent April 2026"
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="totalAmount"
+                      className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    >
+                      Total Amount (VND)
+                    </label>
+                    <input
+                      id="totalAmount"
+                      type="number"
+                      min={1}
+                      value={totalAmount}
+                      onChange={(e) => setTotalAmount(e.target.value)}
+                      placeholder="e.g. 10000000"
+                      className={inputClass}
+                    />
+                  </div>
+                </CardContent>
 
-                {selectedIds.size > 0 && perUser > 0 && (
-                  <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
-                    Each person: <strong>{formatVND(perUser)}</strong>
-                  </p>
-                )}
-              </CardContent>
+                <CardHeader
+                  title="Select users"
+                  description="Choose who will share this bill."
+                />
+                <CardContent className="space-y-3">
+                  {loading && (
+                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                      Loading users...
+                    </p>
+                  )}
+                  {!loading && users.length === 0 && (
+                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                      No users found. Add users first.
+                    </p>
+                  )}
+                  {!loading && users.length > 0 && (
+                    <>
+                      <label className="flex cursor-pointer items-center gap-3 rounded-xl py-2 hover:bg-slate-50 dark:hover:bg-slate-800/30">
+                        <input
+                          type="checkbox"
+                          checked={allSelected}
+                          onChange={toggleSelectAll}
+                          className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400 dark:border-slate-600 dark:bg-slate-800"
+                        />
+                        <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                          Select All
+                        </span>
+                      </label>
+                      <ul className="space-y-1 border-t border-slate-200/80 pt-2 dark:border-slate-700">
+                        {users.map((user) => (
+                          <li key={user.id}>
+                            <label className="flex cursor-pointer items-center gap-3 rounded-xl py-2 hover:bg-slate-50 dark:hover:bg-slate-800/30">
+                              <input
+                                type="checkbox"
+                                checked={selectedIds.has(user.id)}
+                                onChange={() => toggleUser(user.id)}
+                                className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400 dark:border-slate-600 dark:bg-slate-800"
+                              />
+                              <span className="text-sm text-slate-900 dark:text-slate-100">
+                                {user.name}
+                              </span>
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
 
-              <CardContent className="flex flex-wrap items-center gap-3 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-                {error && (
-                  <p className="w-full text-sm text-red-600 dark:text-red-400">
-                    {error}
-                  </p>
-                )}
-                <Button type="submit" disabled={submitting || loading}>
-                  {submitting ? "Creating..." : "Create Bill"}
-                </Button>
-                <Link href="/bills">
-                  <Button type="button" variant="secondary">
-                    Cancel
+                  {selectedIds.size > 0 && perUser > 0 && (
+                    <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                      Each person: <strong>{formatVND(perUser)}</strong>
+                    </p>
+                  )}
+                </CardContent>
+
+                <CardContent className="flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-4 dark:border-slate-700">
+                  {error && (
+                    <p className="w-full text-sm text-red-600 dark:text-red-400">
+                      {error}
+                    </p>
+                  )}
+                  <Button type="submit" disabled={submitting || loading}>
+                    {submitting ? "Creating..." : "Create Bill"}
                   </Button>
-                </Link>
-              </CardContent>
-            </form>
-          </Card>
+                  <Link href="/bills">
+                    <Button type="button" variant="secondary">
+                      Cancel
+                    </Button>
+                  </Link>
+                </CardContent>
+              </form>
+            </Card>
+          </div>
         </div>
       </div>
     </>

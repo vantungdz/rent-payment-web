@@ -22,7 +22,7 @@ export type Bill = {
   paidCount?: number;
 };
 
-export type BillMemberStatus = "pending" | "paid";
+export type BillMemberStatus = "pending" | "waiting_confirmation" | "paid";
 
 export type BillMember = {
   id: string;

@@ -1,321 +1,951 @@
-[00:00:00.885] Server  LOG     ✓ Ready in 617ms
-[00:06:35.126] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:12:22.196] Server  LOG       Reload env: .env.local
-[00:12:44.150] Server  LOG     ✓ Compiled in 43ms
-[00:12:45.189] Browser ERROR   ./src/app/dashboard/page.tsx:1:1
-Export getBill doesn't exist in target module
-> 1 | import { getBill } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  2 | import { formatVND } from "@/utils/currency";
-  3 | import { Header } from "@/components/layout/Header";
-  4 | import { Card, CardContent, CardHeader } from "@/components/ui/Card";
+[00:00:01.786] Server  WARN    ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:01.932] Server  LOG     ✓ Ready in 1627ms
+[00:00:05.179] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:05.181] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:05.182] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:05.183] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:05.184] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:05.419] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Banknote}
+                          ^^^^^^^^^^^^^^^^^
+[00:00:05.588] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Users}
+                          ^^^^^^^^^^^^^^
+[00:00:05.788] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function UserCheck}
+                          ^^^^^^^^^^^^^^^^^^
+[00:00:05.946] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function UserX}
+                          ^^^^^^^^^^^^^^
+[00:00:06.109] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Clock}
+                          ^^^^^^^^^^^^^^
+[00:00:06.542] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:07.304] Browser ERROR   uncaughtError: Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Banknote}
+                          ^^^^^^^^^^^^^^^^^
+[00:00:14.612] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:14.613] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:14.614] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:14.615] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:14.616] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:14.833] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Banknote}
+                          ^^^^^^^^^^^^^^^^^
+[00:00:15.090] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Users}
+                          ^^^^^^^^^^^^^^
+[00:00:15.275] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function UserCheck}
+                          ^^^^^^^^^^^^^^^^^^
+[00:00:15.472] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function UserX}
+                          ^^^^^^^^^^^^^^
+[00:00:15.730] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Clock}
+                          ^^^^^^^^^^^^^^
+[00:00:16.216] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:16.352] Browser ERROR   uncaughtError: Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Banknote}
+                          ^^^^^^^^^^^^^^^^^
+[00:00:52.521] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:52.523] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:52.524] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:52.525] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:52.525] Server  ERROR   Only plain objects can be passed to Client Components from Server Components. Classes or other objects with methods are not supported.
+  <... label=... value=... icon={{$$typeof: ..., render: ...}} indicator=...>
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:00:52.732] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Banknote}
+                          ^^^^^^^^^^^^^^^^^
+[00:00:52.889] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Users}
+                          ^^^^^^^^^^^^^^
+[00:00:53.078] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function UserCheck}
+                          ^^^^^^^^^^^^^^^^^^
+[00:00:53.249] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function UserX}
+                          ^^^^^^^^^^^^^^
+[00:00:53.405] Server  ERROR   ⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Clock}
+                          ^^^^^^^^^^^^^^
+[00:00:54.038] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:54.304] Browser ERROR   uncaughtError: Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function Banknote}
+                          ^^^^^^^^^^^^^^^^^
+[00:00:59.635] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:14.081] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:58.141] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-The export getBill was not found in module [project]/src/services/api.ts [app-rsc] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-[00:12:45.189] Browser ERROR   ./src/app/bills/page.tsx:4:1
-Export getBill doesn't exist in target module
-  2 |
-  3 | import { useState, useCallback } from "react";
-> 4 | import { getBill, markBillSplitAsPaid } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  5 | import { Header } from "@/components/layout/Header";
-  6 | import { BillTable } from "@/components/bills/BillTable";
-  7 | import type { BillSplit } from "@/types";
+Caused by:
+    Syntax Error
 
-The export getBill was not found in module [project]/src/services/api.ts [app-client] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:05:58.307] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Caused by:
+    Syntax Error
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[00:12:45.189] Browser ERROR   ./src/app/bills/page.tsx:4:1
-Export getBill doesn't exist in target module
-  2 |
-  3 | import { useState, useCallback } from "react";
-> 4 | import { getBill, markBillSplitAsPaid } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  5 | import { Header } from "@/components/layout/Header";
-  6 | import { BillTable } from "@/components/bills/BillTable";
-  7 | import type { BillSplit } from "@/types";
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:21.195] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-The export getBill was not found in module [project]/src/services/api.ts [app-ssr] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Caused by:
+    Syntax Error
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/bills/BillTable.tsx
+./src/app/bills/[id]/page.tsx
+[00:06:21.309] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[00:12:45.189] Browser ERROR   ./src/app/bills/page.tsx:4:1
-Export markBillSplitAsPaid doesn't exist in target module
-  2 |
-  3 | import { useState, useCallback } from "react";
-> 4 | import { getBill, markBillSplitAsPaid } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  5 | import { Header } from "@/components/layout/Header";
-  6 | import { BillTable } from "@/components/bills/BillTable";
-  7 | import type { BillSplit } from "@/types";
+Caused by:
+    Syntax Error
 
-The export markBillSplitAsPaid was not found in module [project]/src/services/api.ts [app-client] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:21.309] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Caused by:
+    Syntax Error
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[00:12:45.189] Browser ERROR   ./src/app/bills/page.tsx:4:1
-Export markBillSplitAsPaid doesn't exist in target module
-  2 |
-  3 | import { useState, useCallback } from "react";
-> 4 | import { getBill, markBillSplitAsPaid } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  5 | import { Header } from "@/components/layout/Header";
-  6 | import { BillTable } from "@/components/bills/BillTable";
-  7 | import type { BillSplit } from "@/types";
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/bills/BillTable.tsx
+./src/app/bills/[id]/page.tsx
+[00:06:34.252] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-The export markBillSplitAsPaid was not found in module [project]/src/services/api.ts [app-ssr] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Caused by:
+    Syntax Error
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:34.316] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[00:12:45.189] Browser ERROR   ./src/app/users/page.tsx:1:1
-Export getUsers doesn't exist in target module
-> 1 | import { getUsers } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  2 | import { Header } from "@/components/layout/Header";
-  3 | import { Card, CardContent, CardHeader } from "@/components/ui/Card";
-  4 |
+Caused by:
+    Syntax Error
 
-The export getUsers was not found in module [project]/src/services/api.ts [app-rsc] (ecmascript).
-Did you mean to import fetchUsers?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-[00:13:08.595] Server  LOG     ✓ Compiled in 32ms
-[00:13:09.189] Browser ERROR   ./src/app/bills/page.tsx:4:1
-Export getBill doesn't exist in target module
-  2 |
-  3 | import { useState, useCallback } from "react";
-> 4 | import { getBill, markBillSplitAsPaid } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  5 | import { Header } from "@/components/layout/Header";
-  6 | import { BillTable } from "@/components/bills/BillTable";
-  7 | import type { BillSplit } from "@/types";
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/bills/BillTable.tsx
+./src/app/bills/[id]/page.tsx
+[00:06:34.316] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-The export getBill was not found in module [project]/src/services/api.ts [app-client] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Caused by:
+    Syntax Error
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:41.183] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[00:13:09.189] Browser ERROR   ./src/app/bills/page.tsx:4:1
-Export getBill doesn't exist in target module
-  2 |
-  3 | import { useState, useCallback } from "react";
-> 4 | import { getBill, markBillSplitAsPaid } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  5 | import { Header } from "@/components/layout/Header";
-  6 | import { BillTable } from "@/components/bills/BillTable";
-  7 | import type { BillSplit } from "@/types";
+Caused by:
+    Syntax Error
 
-The export getBill was not found in module [project]/src/services/api.ts [app-ssr] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:41.314] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Caused by:
+    Syntax Error
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[00:13:09.189] Browser ERROR   ./src/app/bills/page.tsx:4:1
-Export markBillSplitAsPaid doesn't exist in target module
-  2 |
-  3 | import { useState, useCallback } from "react";
-> 4 | import { getBill, markBillSplitAsPaid } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  5 | import { Header } from "@/components/layout/Header";
-  6 | import { BillTable } from "@/components/bills/BillTable";
-  7 | import type { BillSplit } from "@/types";
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:41.314] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-The export markBillSplitAsPaid was not found in module [project]/src/services/api.ts [app-client] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Caused by:
+    Syntax Error
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:49.070] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[00:13:09.189] Browser ERROR   ./src/app/bills/page.tsx:4:1
-Export markBillSplitAsPaid doesn't exist in target module
-  2 |
-  3 | import { useState, useCallback } from "react";
-> 4 | import { getBill, markBillSplitAsPaid } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  5 | import { Header } from "@/components/layout/Header";
-  6 | import { BillTable } from "@/components/bills/BillTable";
-  7 | import type { BillSplit } from "@/types";
+Caused by:
+    Syntax Error
 
-The export markBillSplitAsPaid was not found in module [project]/src/services/api.ts [app-ssr] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/bills/BillTable.tsx
+./src/app/bills/[id]/page.tsx
+[00:06:49.306] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Caused by:
+    Syntax Error
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[00:13:09.189] Browser ERROR   ./src/app/users/page.tsx:1:1
-Export getUsers doesn't exist in target module
-> 1 | import { getUsers } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  2 | import { Header } from "@/components/layout/Header";
-  3 | import { Card, CardContent, CardHeader } from "@/components/ui/Card";
-  4 |
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:49.306] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-The export getUsers was not found in module [project]/src/services/api.ts [app-rsc] (ecmascript).
-Did you mean to import fetchUsers?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-[00:13:12.696] Server  LOG     ✓ Compiled in 38ms
-[00:13:13.193] Browser ERROR   ./src/app/users/page.tsx:1:1
-Export getUsers doesn't exist in target module
-> 1 | import { getUsers } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  2 | import { Header } from "@/components/layout/Header";
-  3 | import { Card, CardContent, CardHeader } from "@/components/ui/Card";
-  4 |
+Caused by:
+    Syntax Error
 
-The export getUsers was not found in module [project]/src/services/api.ts [app-rsc] (ecmascript).
-Did you mean to import fetchUsers?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-[00:13:22.192] Browser ERROR   ./src/app/users/page.tsx:1:1
-Export getUsers doesn't exist in target module
-> 1 | import { getUsers } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  2 | import { Header } from "@/components/layout/Header";
-  3 | import { Card, CardContent, CardHeader } from "@/components/ui/Card";
-  4 |
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/bills/BillTable.tsx
+./src/app/bills/[id]/page.tsx
+[00:06:54.757] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-The export getUsers was not found in module [project]/src/services/api.ts [app-rsc] (ecmascript).
-Did you mean to import fetchUsers?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-[00:13:37.771] Server  LOG     ✓ Compiled in 35ms
-[00:14:05.843] Server  LOG     ✓ Compiled in 35ms
-[00:14:09.257] Server  LOG     ✓ Compiled in 24ms
-[00:14:29.034] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:16:43.309] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:18:06.980] Server  LOG     ✓ Compiled in 24ms
-[00:20:00.198] Server  LOG     ✓ Compiled in 34ms
-[00:21:59.443] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:22:28.909] Server  LOG     ✓ Compiled in 23ms
-[00:23:09.669] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:24:16.048] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:28:08.128] Server  LOG     ✓ Compiled in 19ms
-[00:28:33.454] Server  LOG     ✓ Compiled in 24ms
-[00:28:56.651] Server  LOG     ✓ Compiled in 18ms
-[00:29:06.982] Server  LOG     ✓ Compiled in 14ms
-[00:29:35.994] Server  LOG     ✓ Compiled in 16ms
-[00:29:37.656] Server  LOG     ✓ Compiled in 21ms
-[00:29:49.025] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:34:44.992] Server  LOG     ✓ Compiled in 23ms
-[00:34:50.273] Server  LOG     ✓ Compiled in 29ms
-[00:36:27.404] Server  LOG     ✓ Compiled in 44ms
-[00:36:39.773] Server  LOG     ✓ Compiled in 23ms
-[00:36:43.407] Server  LOG     ✓ Compiled in 45ms
-[00:45:19.044] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:46:09.243] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:46:38.819] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:46:41.828] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:53:16.224] Server  LOG     ✓ Compiled in 32ms
-[01:01:33.346] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:01:35.438] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:02:40.092] Server  LOG     ✓ Compiled in 25ms
-[01:03:09.085] Server  LOG     ✓ Compiled in 45ms
-[01:09:23.007] Server  LOG     ✓ Compiled in 24ms
-[01:09:23.190] Browser ERROR   ./src/app/bills/page.tsx:5:1
-Export fetchSplits doesn't exist in target module
-  3 | import { useState, useCallback, useEffect } from "react";
-  4 | import Link from "next/link";
-> 5 | import { fetchBills, fetchSplits } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  6 | import { formatVND } from "@/utils/currency";
-  7 | import { Header } from "@/components/layout/Header";
-  8 | import { Button } from "@/components/ui/Button";
+Caused by:
+    Syntax Error
 
-The export fetchSplits was not found in module [project]/src/services/api.ts [app-client] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:55.304] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Caused by:
+    Syntax Error
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[01:09:23.190] Browser ERROR   ./src/app/bills/page.tsx:5:1
-Export fetchSplits doesn't exist in target module
-  3 | import { useState, useCallback, useEffect } from "react";
-  4 | import Link from "next/link";
-> 5 | import { fetchBills, fetchSplits } from "@/services/api";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  6 | import { formatVND } from "@/utils/currency";
-  7 | import { Header } from "@/components/layout/Header";
-  8 | import { Button } from "@/components/ui/Button";
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/bills/BillTable.tsx
+./src/app/bills/[id]/page.tsx
+[00:06:55.304] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-The export fetchSplits was not found in module [project]/src/services/api.ts [app-ssr] (ecmascript).
-Did you mean to import fetchBills?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+Caused by:
+    Syntax Error
 
-Import traces:
-  Client Component Browser:
-    ./src/app/bills/page.tsx [Client Component Browser]
-    ./src/app/bills/page.tsx [Server Component]
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:06:56.116] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
 
-  Client Component SSR:
-    ./src/app/bills/page.tsx [Client Component SSR]
-    ./src/app/bills/page.tsx [Server Component]
-[01:09:42.137] Server  LOG     ✓ Compiled in 26ms
-[01:12:23.319] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:14:42.919] Server  LOG     ✓ Compiled in 26ms
-[01:19:22.614] Server  LOG     ✓ Compiled in 40ms
-[01:19:29.404] Server  LOG     ✓ Compiled in 40ms
-[01:21:27.171] Server  LOG     ✓ Compiled in 44ms
-[01:22:29.793] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:00.078] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:00.318] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:00.318] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:00.318] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:20.026] Server  ERROR   ⨯ ./src/components/layout/Sidebar.tsx
+Error:   × Expected '</', got 'ident'
+     ╭─[D:\Personal\rent-payment-web\src\components\layout\Sidebar.tsx:119:1]
+ 116 │                     ? "rgb(241 245 249)"
+ 117 │                     : "transparent",
+ 118 │                 }
+ 119 │                 transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }
+     ·                 ──────────
+ 120 │                 whileHover={{
+ 121 │                   backgroundColor: isActive
+ 121 │                     ? "rgb(226 232 240)"
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/layout/Sidebar.tsx
+./src/components/layout/LayoutWithSidebar.tsx
+[00:07:20.317] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:20.317] Browser ERROR   ./src/components/layout/Sidebar.tsx
+Error:   × Expected '</', got 'ident'
+     ╭─[D:\Personal\rent-payment-web\src\components\layout\Sidebar.tsx:119:1]
+ 116 │                     ? "rgb(241 245 249)"
+ 117 │                     : "transparent",
+ 118 │                 }
+ 119 │                 transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }
+     ·                 ──────────
+ 120 │                 whileHover={{
+ 121 │                   backgroundColor: isActive
+ 121 │                     ? "rgb(226 232 240)"
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/layout/Sidebar.tsx
+./src/components/layout/LayoutWithSidebar.tsx
+[00:07:20.317] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:23.329] Browser ERROR   ./src/components/layout/Sidebar.tsx
+Error:   × Expected '</', got 'ident'
+     ╭─[D:\Personal\rent-payment-web\src\components\layout\Sidebar.tsx:119:1]
+ 116 │                     ? "rgb(241 245 249)"
+ 117 │                     : "transparent",
+ 118 │                 }
+ 119 │                 transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }
+     ·                 ──────────
+ 120 │                 whileHover={{
+ 121 │                   backgroundColor: isActive
+ 121 │                     ? "rgb(226 232 240)"
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/layout/Sidebar.tsx
+./src/components/layout/LayoutWithSidebar.tsx
+[00:07:23.329] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:23.542] Server  ERROR   ⨯ ./src/components/layout/Sidebar.tsx
+Error:   × Expected '</', got 'ident'
+     ╭─[D:\Personal\rent-payment-web\src\components\layout\Sidebar.tsx:119:1]
+ 116 │                     ? "rgb(241 245 249)"
+ 117 │                     : "transparent",
+ 118 │                 }
+ 119 │                 transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }
+     ·                 ──────────
+ 120 │                 whileHover={{
+ 121 │                   backgroundColor: isActive
+ 121 │                     ? "rgb(226 232 240)"
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/layout/Sidebar.tsx
+./src/components/layout/LayoutWithSidebar.tsx
+[00:07:24.305] Browser ERROR   ./src/components/layout/Sidebar.tsx
+Error:   × Expected '</', got 'ident'
+     ╭─[D:\Personal\rent-payment-web\src\components\layout\Sidebar.tsx:119:1]
+ 116 │                     ? "rgb(241 245 249)"
+ 117 │                     : "transparent",
+ 118 │                 }
+ 119 │                 transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }
+     ·                 ──────────
+ 120 │                 whileHover={{
+ 121 │                   backgroundColor: isActive
+ 121 │                     ? "rgb(226 232 240)"
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/layout/Sidebar.tsx
+./src/components/layout/LayoutWithSidebar.tsx
+[00:07:24.305] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:44.662] Server  ERROR   ⨯ ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:45.317] Browser ERROR   ./src/components/layout/Sidebar.tsx
+Error:   × Expected '</', got 'ident'
+     ╭─[D:\Personal\rent-payment-web\src\components\layout\Sidebar.tsx:119:1]
+ 116 │                     ? "rgb(241 245 249)"
+ 117 │                     : "transparent",
+ 118 │                 }
+ 119 │                 transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }
+     ·                 ──────────
+ 120 │                 whileHover={{
+ 121 │                   backgroundColor: isActive
+ 121 │                     ? "rgb(226 232 240)"
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/layout/Sidebar.tsx
+./src/components/layout/LayoutWithSidebar.tsx
+[00:07:45.317] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:07:45.317] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:08:01.315] Browser ERROR   ./src/components/ui/StatusBadge.tsx
+Error:   × Expected ':', got '}'
+    ╭─[D:\Personal\rent-payment-web\src\components\ui\StatusBadge.tsx:51:1]
+ 48 │                 "0 0 0 0 rgba(245, 158, 11, 0)",
+ 49 │               ],
+ 50 │             }
+ 51 │           }
+    ·           ─
+ 52 │       transition={{
+ 53 │         duration: 2,
+ 53 │         repeat: Infinity,
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/ui/StatusBadge.tsx
+./src/components/dashboard/DashboardPaymentTable.tsx
+[00:08:37.322] Server  ERROR   ⨯ ./src/components/dashboard/DashboardPaymentTable.tsx
+Error:   × Expression expected
+    ╭─[D:\Personal\rent-payment-web\src\components\dashboard\DashboardPaymentTable.tsx:80:1]
+ 77 │           onClose={() => setQrSplit(null)}
+ 78 │         />
+ 79 │       )}
+ 80 │     </>
+    ·       ─
+ 81 │   );
+ 82 │ }
+    ╰────
+  × Expression expected
+    ╭─[D:\Personal\rent-payment-web\src\components\dashboard\DashboardPaymentTable.tsx:81:1]
+ 78 │         />
+ 79 │       )}
+ 80 │     </>
+ 81 │   );
+    ·   ─
+ 82 │ }
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/dashboard/DashboardPaymentTable.tsx
+./src/app/dashboard/page.tsx
+[00:08:38.371] Browser ERROR   ./src/components/dashboard/DashboardPaymentTable.tsx
+Error:   × Expression expected
+    ╭─[D:\Personal\rent-payment-web\src\components\dashboard\DashboardPaymentTable.tsx:80:1]
+ 77 │           onClose={() => setQrSplit(null)}
+ 78 │         />
+ 79 │       )}
+ 80 │     </>
+    ·       ─
+ 81 │   );
+ 82 │ }
+    ╰────
+  × Expression expected
+    ╭─[D:\Personal\rent-payment-web\src\components\dashboard\DashboardPaymentTable.tsx:81:1]
+ 78 │         />
+ 79 │       )}
+ 80 │     </>
+ 81 │   );
+    ·   ─
+ 82 │ }
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/dashboard/DashboardPaymentTable.tsx
+./src/app/dashboard/page.tsx
+[00:08:38.371] Browser ERROR   ./src/components/dashboard/DashboardPaymentTable.tsx
+Error:   × Expression expected
+    ╭─[D:\Personal\rent-payment-web\src\components\dashboard\DashboardPaymentTable.tsx:80:1]
+ 77 │           onClose={() => setQrSplit(null)}
+ 78 │         />
+ 79 │       )}
+ 80 │     </>
+    ·       ─
+ 81 │   );
+ 82 │ }
+    ╰────
+  × Expression expected
+    ╭─[D:\Personal\rent-payment-web\src\components\dashboard\DashboardPaymentTable.tsx:81:1]
+ 78 │         />
+ 79 │       )}
+ 80 │     </>
+ 81 │   );
+    ·   ─
+ 82 │ }
+    ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/components/dashboard/DashboardPaymentTable.tsx
+./src/app/dashboard/page.tsx
+[00:08:41.952] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:09:18.759] Server  ERROR   ⨯ ./src/app/bills/page.tsx
+Error:   × Expected '</', got 'jsx text'
+     ╭─[D:\Personal\rent-payment-web\src\app\bills\page.tsx:133:1]
+ 130 │                               View details
+ 131 │                             </span>
+ 132 │                           </div>
+ 133 │ ╭─▶                     </div>
+ 134 │ ╰─▶                   </Link>
+ 135 │                     );
+ 136 │                   })}
+ 136 │                 </div>
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/bills/page.tsx
+[00:09:18.867] Server  ERROR   ⨯ ./src/app/bills/page.tsx
+Error:   × Expected '</', got 'jsx text'
+     ╭─[D:\Personal\rent-payment-web\src\app\bills\page.tsx:133:1]
+ 130 │                               View details
+ 131 │                             </span>
+ 132 │                           </div>
+ 133 │ ╭─▶                     </div>
+ 134 │ ╰─▶                   </Link>
+ 135 │                     );
+ 136 │                   })}
+ 136 │                 </div>
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/bills/page.tsx
+[00:09:19.305] Browser ERROR   ./src/app/bills/page.tsx
+Error:   × Expected '</', got 'jsx text'
+     ╭─[D:\Personal\rent-payment-web\src\app\bills\page.tsx:133:1]
+ 130 │                               View details
+ 131 │                             </span>
+ 132 │                           </div>
+ 133 │ ╭─▶                     </div>
+ 134 │ ╰─▶                   </Link>
+ 135 │                     );
+ 136 │                   })}
+ 136 │                 </div>
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/bills/page.tsx
+[00:09:19.305] Browser ERROR   ./src/app/bills/page.tsx
+Error:   × Expected '</', got 'jsx text'
+     ╭─[D:\Personal\rent-payment-web\src\app\bills\page.tsx:133:1]
+ 130 │                               View details
+ 131 │                             </span>
+ 132 │                           </div>
+ 133 │ ╭─▶                     </div>
+ 134 │ ╰─▶                   </Link>
+ 135 │                     );
+ 136 │                   })}
+ 136 │                 </div>
+     ╰────
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/bills/page.tsx
+[00:09:51.538] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
