@@ -30,15 +30,16 @@ export async function GET(request: Request) {
   const billMap = new Map(bills.map((b) => [String((b as { _id: ObjectId })._id), b]));
 
   const result = members.map((m) => {
-    const billId = (m as { billId: ObjectId }).billId;
+    const doc = m as unknown as { billId: ObjectId; _id: ObjectId; amount?: number; status?: string; userName?: string };
+    const billId = doc.billId;
     const bill = billMap.get(String(billId)) as { title?: string } | undefined;
     return {
       billId: String(billId),
       billTitle: bill?.title ?? "Unknown",
-      amount: (m as { amount?: number }).amount ?? 0,
-      status: ((m as { status?: string }).status ?? "pending") as "pending" | "waiting_confirmation" | "paid",
-      billMemberId: String((m as { _id: ObjectId })._id),
-      userName: (m as { userName?: string }).userName ?? "",
+      amount: doc.amount ?? 0,
+      status: (doc.status ?? "pending") as "pending" | "waiting_confirmation" | "paid",
+      billMemberId: String(doc._id),
+      userName: doc.userName ?? "",
     };
   });
 

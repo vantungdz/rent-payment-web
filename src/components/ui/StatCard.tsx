@@ -53,7 +53,7 @@ export function StatCard({
     <motion.div
       className={`flex h-full flex-col rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-700/50 dark:bg-slate-900/50 ${className}`}
       whileHover={{ y: -2, transition: { duration: 0.2 } }}
-      transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] as const }}
     >
       <div className="flex min-h-0 flex-1 items-start justify-between gap-4">
         <div className="min-w-0 flex-1">

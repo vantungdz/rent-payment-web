@@ -1,9 +1,0 @@
-{
-  "/api/bills/route": "app/api/bills/route.js",
-  "/api/bills/[id]/route": "app/api/bills/[id]/route.js",
-  "/dashboard/page": "app/dashboard/page.js",
-  "/bills/[id]/page": "app/bills/[id]/page.js",
-  "/users/page": "app/users/page.js",
-  "/login/page": "app/login/page.js",
-  "/bills/page": "app/bills/page.js"
-}

@@ -20,7 +20,7 @@ export function AnimatedProgressBar({
           className={`h-full rounded-full bg-emerald-500 ${barClassName}`}
           initial={{ width: 0 }}
           animate={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
-          transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] as const }}
         />
       </div>
       <motion.p

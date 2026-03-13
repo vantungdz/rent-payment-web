@@ -35,7 +35,7 @@ export async function PATCH(request: Request) {
   if (!member) {
     return Response.json({ error: "Member not found" }, { status: 404 });
   }
-  const userId = (member as { userId: ObjectId }).userId;
+  const userId = (member as unknown as { userId: ObjectId }).userId;
   if (userId.toString() !== payload.userId) {
     return Response.json({ error: "Forbidden" }, { status: 403 });
   }

@@ -28,14 +28,31 @@ const sizeStyles = {
   lg: "px-6 py-3 text-sm font-medium rounded-xl",
 };
 
+// Props that conflict with Framer Motion's motion.button (same name, different signature)
+const MOTION_CONFLICT_PROPS = [
+  "onDrag",
+  "onDragStart",
+  "onDragEnd",
+  "onDragEnter",
+  "onDragLeave",
+  "onDragOver",
+  "onAnimationStart",
+  "onAnimationEnd",
+  "onAnimationIteration",
+] as const;
+
 export function Button({
   variant = "primary",
   size = "md",
   className = "",
   disabled,
   type = "button",
-  ...props
+  ...rest
 }: ButtonProps) {
+  const motionProps = { ...rest };
+  for (const key of MOTION_CONFLICT_PROPS) {
+    delete motionProps[key as keyof typeof motionProps];
+  }
   return (
     <motion.button
       type={type}
@@ -50,8 +67,8 @@ export function Button({
       disabled={disabled}
       whileHover={disabled ? undefined : { scale: 1.02 }}
       whileTap={disabled ? undefined : { scale: 0.98 }}
-      transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-      {...props}
+      transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] as const }}
+      {...(motionProps as React.ComponentProps<typeof motion.button>)}
     />
   );
 }

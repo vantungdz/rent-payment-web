@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { LogIn } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/Card";
@@ -12,12 +11,11 @@ const cardVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] as const },
   },
 };
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -30,6 +28,7 @@ export default function LoginPage() {
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
@@ -42,21 +41,18 @@ export default function LoginPage() {
         token,
         user,
       } = data as {
-        token: string;
-        user: { id: string; name: string; role: string };
+        token?: string;
+        user?: { id: string; name: string; role: string };
       };
-      if (typeof window !== "undefined") {
-        localStorage.setItem("token", token);
-        localStorage.setItem("user", JSON.stringify(user));
-        document.cookie = `token=${token}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
+      if (!token || !user) {
+        setError("Invalid response from server");
+        return;
       }
-      if (user.role === "admin") {
-        router.push("/dashboard");
-        router.refresh();
-      } else {
-        router.push("/member/bills");
-        router.refresh();
-      }
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
+      // Cookie is set by API (Set-Cookie). Full page redirect so the next request sends the cookie.
+      const target = user.role === "admin" ? "/dashboard" : "/member/bills";
+      window.location.href = target;
     } catch {
       setError("Something went wrong");
     } finally {

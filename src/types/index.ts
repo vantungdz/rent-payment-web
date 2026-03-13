@@ -47,3 +47,32 @@ export type Payment = {
   note: string;
   createdAt: string;
 };
+
+/** Display status for dashboard (one per user, mutually exclusive). */
+export type DashboardUserStatus = "paid" | "waiting_confirmation" | "pending";
+
+export type DashboardUserStat = {
+  userId: string;
+  userName: string;
+  totalOwed: number;
+  totalPaid: number;
+  displayStatus: DashboardUserStatus;
+};
+
+export type DashboardRecentPayment = {
+  id: string;
+  userName: string;
+  amount: number;
+  createdAt: string;
+};
+
+export type DashboardData = {
+  totalRent: number;
+  totalUsers: number;
+  paidUsers: number;
+  pendingUsers: number;
+  waitingUsers: number;
+  progressPercent: number;
+  userStats: DashboardUserStat[];
+  recentPayments: DashboardRecentPayment[];
+};

@@ -5,10 +5,7 @@ import type { BillMemberStatus } from "@/types";
 
 export type StatusVariant = BillMemberStatus | "rejected";
 
-const statusConfig: Record<
-  StatusVariant,
-  { label: string; className: string }
-> = {
+const statusConfig: Record<StatusVariant, string> = {
   pending:
     "bg-neutral-100 text-neutral-700 dark:bg-neutral-700/50 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-600/50",
   waiting_confirmation:
@@ -38,7 +35,7 @@ export function StatusBadge({ status, className = "" }: StatusBadgeProps) {
 
   return (
     <motion.span
-      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${config.className} ${className}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${config} ${className}`}
       animate={
         shouldPulse
           ? {

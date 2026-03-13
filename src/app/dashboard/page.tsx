@@ -1,7 +1,6 @@
-import { getSplitsFromDB } from "@/lib/data";
+import { getDashboardData } from "@/lib/data";
 import { formatVND } from "@/utils/currency";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { DashboardCard } from "@/components/ui/DashboardCard";
 import { DashboardStatCards } from "@/components/dashboard/DashboardStatCards";
 import { DashboardProgressCard } from "@/components/dashboard/DashboardProgressCard";
 import { DashboardPaymentTable } from "@/components/dashboard/DashboardPaymentTable";
@@ -10,26 +9,15 @@ import { DashboardRecentActivity } from "@/components/dashboard/DashboardRecentA
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const splits = await getSplitsFromDB();
-
-  const totalRent = splits.reduce((sum, s) => sum + (s.amount ?? 0), 0);
-  const totalUsers = splits.length;
-  const paidCount = splits.filter((s) => s.status === "paid").length;
-  const pendingCount = splits.filter((s) => s.status === "pending").length;
-  const waitingConfirmationCount = splits.filter(
-    (s) => s.status === "waiting_confirmation"
-  ).length;
-  const progressPercent =
-    totalUsers > 0 ? Math.round((paidCount / totalUsers) * 100) : 0;
-
-  const paidSplits = splits.filter((s) => s.status === "paid");
+  // Dashboard uses user-based and bill-based metrics from getDashboardData (not splits).
+  const data = await getDashboardData();
 
   const stats = [
-    { label: "Total Rent", value: formatVND(totalRent), icon: "banknote" as const, indicator: "default" as const },
-    { label: "Total Users", value: `${totalUsers} people`, icon: "users" as const, indicator: "default" as const },
-    { label: "Paid Users", value: `${paidCount} people`, icon: "userCheck" as const, indicator: "success" as const },
-    { label: "Pending Users", value: `${pendingCount} people`, icon: "userX" as const, indicator: "muted" as const },
-    { label: "Waiting Confirmation", value: `${waitingConfirmationCount} people`, icon: "clock" as const, indicator: "warning" as const },
+    { label: "Total Rent", value: formatVND(data.totalRent), icon: "banknote" as const, indicator: "default" as const },
+    { label: "Total Users", value: `${data.totalUsers} people`, icon: "users" as const, indicator: "default" as const },
+    { label: "Paid Users", value: `${data.paidUsers} people`, icon: "userCheck" as const, indicator: "success" as const },
+    { label: "Pending Users", value: `${data.pendingUsers} people`, icon: "userX" as const, indicator: "muted" as const },
+    { label: "Waiting Confirmation", value: `${data.waitingUsers} people`, icon: "clock" as const, indicator: "warning" as const },
   ];
 
   return (
@@ -44,9 +32,9 @@ export default async function DashboardPage() {
           <DashboardStatCards stats={stats} />
 
           <DashboardProgressCard
-            paidCount={paidCount}
-            totalUsers={totalUsers}
-            progressPercent={progressPercent}
+            paidCount={data.paidUsers}
+            totalUsers={data.totalUsers}
+            progressPercent={data.progressPercent}
           />
 
           {/* Payment status table */}
@@ -54,17 +42,11 @@ export default async function DashboardPage() {
             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-slate-100">
               Payment Status
             </h2>
-            <DashboardPaymentTable splits={splits} />
+            <DashboardPaymentTable userStats={data.userStats} />
           </section>
 
-          {paidSplits.length > 0 && (
-            <DashboardRecentActivity
-              paidSplits={paidSplits.map((s) => ({
-                id: s.id,
-                userName: s.userName,
-                amount: s.amount ?? 0,
-              }))}
-            />
+          {data.recentPayments.length > 0 && (
+            <DashboardRecentActivity recentPayments={data.recentPayments} />
           )}
         </div>
       </div>

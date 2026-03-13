@@ -60,12 +60,22 @@ export async function POST(request: Request) {
 
   const token = generateToken(userId, role);
 
-  return NextResponse.json({
-    token,
-    user: {
-      id: userId,
-      name,
-      role,
+  const maxAge = 7 * 24 * 60 * 60; // 7 days
+  const cookie = `token=${token}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+
+  return NextResponse.json(
+    {
+      token,
+      user: {
+        id: userId,
+        name,
+        role,
+      },
     },
-  });
+    {
+      headers: {
+        "Set-Cookie": cookie,
+      },
+    }
+  );
 }

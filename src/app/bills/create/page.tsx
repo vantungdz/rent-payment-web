@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { fetchUsers, createBill } from "@/services/api";
-import { formatVND } from "@/utils/currency";
+import { formatVND, formatVNDInput, parseVNDInput } from "@/utils/currency";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardContent, CardHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -133,11 +133,12 @@ export default function CreateBillPage() {
                     </label>
                     <input
                       id="totalAmount"
-                      type="number"
-                      min={1}
-                      value={totalAmount}
-                      onChange={(e) => setTotalAmount(e.target.value)}
-                      placeholder="e.g. 10000000"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      value={totalAmount ? formatVNDInput(totalAmount) : ""}
+                      onChange={(e) => setTotalAmount(parseVNDInput(e.target.value))}
+                      placeholder="e.g. 10.000.000"
                       className={inputClass}
                     />
                   </div>
